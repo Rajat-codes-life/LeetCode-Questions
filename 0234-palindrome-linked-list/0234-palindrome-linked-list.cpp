@@ -3,40 +3,29 @@ class Solution {
 public:
     bool isPalindrome(ListNode* head) {
 
-        // Step 1: Find the middle
-        ListNode* slow = head;
-        ListNode* fast = head;
+        vector<int> arr;
 
-        while (fast != NULL && fast->next != NULL) {
-            slow = slow->next;
-            fast = fast->next->next;
+        // Step 1: Store linked list in vector
+        ListNode* temp = head;
+
+        while (temp != NULL) {
+            arr.push_back(temp->val);
+            temp = temp->next;
         }
 
-        // Step 2: Reverse the second half
-        ListNode* prev = NULL;
-        ListNode* curr = slow;
+        // Step 2: Two pointers
+        int left = 0;
+        int right = arr.size() - 1;
 
-        while (curr != NULL) {
-            ListNode* nextNode = curr->next;
+        // Step 3: Compare elements
+        while (left < right) {
 
-            curr->next = prev;
-
-            prev = curr;
-            curr = nextNode;
-        }
-
-        // Step 3: Compare both halves
-        ListNode* left = head;
-        ListNode* right = prev;
-
-        while (right != NULL) {
-
-            if (left->val != right->val) {
+            if (arr[left] != arr[right]) {
                 return false;
             }
 
-            left = left->next;
-            right = right->next;
+            left++;
+            right--;
         }
 
         return true;
